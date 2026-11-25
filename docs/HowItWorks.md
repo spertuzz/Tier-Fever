@@ -86,7 +86,7 @@ It's actually quite simple. After a round starts, all phases work in very simila
 }
 ```
 
-Here, you can already see some relevant information being sent: `category`, so the client knows the category being ranked and its element; `master`, so the client knows who the master is; and `round`/`total_rounds`, which are numbers rendered on the screen. So, just from this information, it's enough to reconstruct most of the scene. Like, in the tiering state, knowing all the elements to be ranked and who the current master is (alongside those round numbers) is already enough to place those elements on the screen and have the player move them around. Even the *entire* scoring sequence is handled on the client, as the server sends all the necessary information to make that happen.
+Here, you can already see some relevant information being sent: `category`, so the client knows the category being ranked and its element; `master`, so the client knows who the master is; and `round`/`total_rounds`, which are numbers rendered on the screen. So, just from this information, it's enough to reconstruct most of the scene. Like, in the tiering state, knowing all the elements to be ranked and who the current master is (alongside those round numbers) is already enough to place those elements on the screen and have the player move them around. Even the *entire* scoring sequence is rendered on the client, as the server sends all the necessary information (the pre-calculated scores) to make that happen.
 
 The one question left is: what are those *timer* things?
 
