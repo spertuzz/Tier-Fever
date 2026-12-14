@@ -57,6 +57,6 @@ Okay, nerd. You can check out an overview on my <a href="HowItWorks.md">HowItWor
 
 ## I want to play!
 
-Awesome! The game is currently hosted on my Raspberry Pi 5 at <a href="https://pertuz-pi.tail43b234.ts.net:8443/">this link</a>. Enjoy!
+Awesome! The game is currently hosted on my Raspberry Pi 5 at <a href="https://tier-fever.spertuzz.dev">this link</a>. Enjoy!
 
 *(The link can sometimes be slightly unstable.)*
