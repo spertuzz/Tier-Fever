@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	window.addEventListener('resize', resizeCanvas)
 	resizeCanvas()
 
-	document.addEventListener('click', function(event) {
+	canvas.addEventListener('click', function(event) {
 		// Get physics coordinates
 		const worldX = (event.clientX - canvas.width / 2) / renderer.scale
 		const worldY = (event.clientY - canvas.height) / -renderer.scale
