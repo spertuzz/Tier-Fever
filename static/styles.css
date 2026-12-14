@@ -12,6 +12,10 @@
 	max-width: 90vw;
 }
 
+.capped {
+	max-width: 90vw;
+}
+
 #bgCanvas {
 	position: fixed;
 	top: 0;
