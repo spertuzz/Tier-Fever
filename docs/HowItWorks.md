@@ -18,7 +18,7 @@ Those are the *essentials*. What I used for the website to work. Like, it can ru
 
 - **Gunicorn** to run the actual server on the RPi and streamline/speed things up.
 - **Docker** to actually run the process on the RPi (for real this time) in a container.
-- **Tailscale** to open my site to the public through a funnel (I do not have a static IP).
+- **Cloudflared** to open my site to the public through a tunnel (I do not have a static IP).
 
 Something important to note is that my Gunicorn instance is running with only one `eventlet` worker because all my stuff is in local Python dictionaries in the server RAM...
 I also used `better_profanity` and `profanity_check` to create a mixed profanity filter that can be optionally enabled or disabled.
