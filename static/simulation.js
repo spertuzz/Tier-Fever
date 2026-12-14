@@ -45,22 +45,22 @@ document.addEventListener('DOMContentLoaded', function () {
 			(Math.random() * canvas.width - canvas.width / 2) / renderer.scale,
 			(Math.random() * canvas.height) / renderer.scale
 		)
+		let size = Math.max(Math.random() * 4, 2)
 		let rand = Math.random()
 		if (rand < 0.3) {
 			new Rigidbody({
-				mass: 1,
+				mass: size ** 2,
 				pos: pos,
 				shape: {
 					type: 'Ball',
-					radius: Math.max(Math.random() * 4, 2)
+					radius: size
 				},
 				parent: phys
 			})
 		}
 		else if (rand < 0.6) {
-			let size = Math.max(Math.random() * 4, 2)
 			new Rigidbody({
-				mass: 1,
+				mass: size ** 2,
 				pos: pos,
 				shape: {
 					type: 'Polygon',
@@ -76,9 +76,8 @@ document.addEventListener('DOMContentLoaded', function () {
 			})
 		}
 		else {
-			let size = Math.max(Math.random() * 4, 2)
 			new Rigidbody({
-				mass: 1,
+				mass: size ** 2,
 				pos: pos,
 				shape: {
 					type: 'Polygon',
