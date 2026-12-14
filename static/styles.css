@@ -3,6 +3,11 @@
     object-fit: cover;
 }
 
+.card
+{
+	max-width: 90%;
+}
+
 #bgCanvas {
 	position: fixed;
 	top: 0;
