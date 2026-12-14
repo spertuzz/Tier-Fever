@@ -125,6 +125,7 @@
 				
 				// Custom category counter
 				const custom_counter = document.getElementById('custom_counter')
+				const submit_custom = document.getElementById('submit_custom')
 				custom_counter.textContent = data['max_elements'].toString()
 				if (data['max_elements'] > 1) {
 					custom_counter.textContent = custom_counter.textContent + ' more elements required to submit!'
@@ -141,12 +142,15 @@
 					custom_counter.textContent = difference.toString()
 					if (difference <= 0) {
 						custom_counter.textContent = 'You can now submit your category!'
+						submit_custom.style.display = 'block'
 					}
 					else if (difference == 1) {
 						custom_counter.textContent = custom_counter.textContent + ' more element required to submit!'
+						submit_custom.style.display = 'none'
 					}
 					else {
 						custom_counter.textContent = custom_counter.textContent + ' more elements required to submit!'
+						submit_custom.style.display = 'none'
 					}
 				}
 				// Important elements
@@ -199,7 +203,6 @@
 				})
 				
 				// Custom category submission
-				const submit_custom = document.getElementById('submit_custom')
 				submit_custom.onclick = function() {
 					// Format category name
 					const cat_name_field = document.getElementById('cat_name')
@@ -853,7 +856,7 @@
 					</div>
 				</div>
 				<label id="custom_counter" for="submit_custom" class="form-label" style="font-weight: 600;">[placeholder] more elements required to submit!</label>
-				<button id="submit_custom" name="submit-custom" type="button" class="btn btn-success">Submit category!</button>
+				<button id="submit_custom" name="submit-custom" type="button" class="btn btn-success" style="display: none;">Submit category!</button>
 			</div>
 		</div>
 		
