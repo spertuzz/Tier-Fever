@@ -163,6 +163,9 @@ def room():
         if len(name) > 25:
             session['redirect'] = 'long_name'
             return redirect('/join')
+        elif len(name) < 1:
+            session['redirect'] = 'no_name'
+            return redirect('/join')
         if settings[code]['configs']['safe_mode']:
             if text_filter(name):
                 session['redirect'] = 'profanity'
