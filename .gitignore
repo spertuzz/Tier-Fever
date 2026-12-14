@@ -1,5 +1,4 @@
 __pycache__/
 flask_session/
 .env
-assets/
 docs/
