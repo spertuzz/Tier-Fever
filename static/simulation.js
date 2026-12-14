@@ -49,8 +49,8 @@ document.addEventListener('DOMContentLoaded', function () {
 			(Math.random() * canvas.height) / renderer.scale
 		)
 		let size = Math.max(Math.random() * 4, 2)
-		let vel = new Vector2(Math.random() / size * 2, Math.random() / size * 2)
-		let angVel = Math.random() / size / 10
+		let vel = new Vector2((Math.random() - 0.5) / size, (Math.random() - 0.5) / size * 2)
+		let angVel = (Math.random() - 0.5) / size / 5
 		let rand = Math.random()
 		if (rand < 0.3) {
 			new Rigidbody({
