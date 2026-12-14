@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	document.addEventListener('click', function(event) {
 		// Ignore useless clicks
-		if (event.target.closest('.card, button, main, div, input, select')) { return; }
+		if (event.target.closest('.card, button, input, select')) { return; }
 		
 		// Get physics coordinates
 		const worldX = (event.clientX - canvas.width / 2) / renderer.scale
