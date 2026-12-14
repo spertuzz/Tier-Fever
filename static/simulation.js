@@ -35,8 +35,8 @@ document.addEventListener('DOMContentLoaded', function () {
 		
 		phys.addRadialImpulse(
 			new Vector2(worldX, worldY),
-			20,
-			10
+			30,
+			30
 		)
 	})
 
