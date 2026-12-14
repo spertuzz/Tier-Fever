@@ -28,7 +28,10 @@ document.addEventListener('DOMContentLoaded', function () {
 	window.addEventListener('resize', resizeCanvas)
 	resizeCanvas()
 
-	canvas.addEventListener('click', function(event) {
+	document.addEventListener('click', function(event) {
+		// Ignore useless clicks
+		if (event.target.closest('.card, button, main, div, input, select')) { return; }
+		
 		// Get physics coordinates
 		const worldX = (event.clientX - canvas.width / 2) / renderer.scale
 		const worldY = (event.clientY - canvas.height) / -renderer.scale
