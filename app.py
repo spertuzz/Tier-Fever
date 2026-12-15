@@ -184,7 +184,7 @@ def room():
             'picks': None,
             'pick_breakdown': None,
             'connected': True,
-            'last_ping': None,
+            'last_ping': None
         }
     
     # Double-check validity (to fix refreshes)
@@ -487,13 +487,26 @@ def tier_timer(code, wait_time):
     # Check if the game still has not progressed
     if settings[code]['state'] == 'tiering':
         # Check if game state is valid
-        if len(settings[code]['locked_players']) >= 2:
+        players_with_something = 0
+        master_is_locked = False
+        for name in rooms[code]:
+            total = 0
+            picks = rooms[code][name]['picks']
+            if picks is None: continue
+            for elem_list in picks:
+                total += len(elem_list)
+            if total > settings[code]['configs']['max_elements'] / 2:
+                players_with_something += 1
+                if settings[code]['configs']['masters_enabled']:
+                    if total >= settings[code]['configs']['max_elements'] and name == settings[code]['current_master']:
+                        master_is_locked = True
+        if len(settings[code]['locked_players']) >= 2 or (players_with_something >= 2 and locked_players >= 1):
             # Set the new game state
             settings[code]['state'] = 'scoring'
             
             # Resolve broken master
             if settings[code]['configs']['masters_enabled']:
-                if rooms[code][settings[code]['current_master']]['picks'] is None:
+                if not master_is_locked:
                     settings[code]['current_master'] = random.choice(settings[code]['locked_players'])
             
             # Map scores
@@ -721,7 +734,8 @@ def join_handler():
                             'timer_end': settings[code]['timer_end'],
                             'server_time': time.time(),
                             'round': settings[code]['round'],
-                            'total_rounds': settings[code]['configs']['rounds'] * len(rooms[code])
+                            'total_rounds': settings[code]['configs']['rounds'] * len(rooms[code]),
+                            'picks': rooms[code][name]['picks']
                         }
                     }
                     ping(code, name, packet)
@@ -860,6 +874,20 @@ def choice_handler(data):
                     }
                 }
                 ping(code, None, packet)
+
+
+@socketio.on('save_picks')
+def save_picks_handler(data):
+    # Get user data
+    name = session.get('name')
+    code = session.get('room')
+    
+    # Check if data is valid
+    if (name and code) and (code in rooms):
+        if name in rooms[code]:
+            if settings[code]['state'] == 'tiering':
+                # Save data in 'picks'
+                rooms[code][name]['picks'] = data
 
 
 # Calculate scores for all players
