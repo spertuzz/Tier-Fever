@@ -443,7 +443,8 @@
 				}
 				if (!placed) { main_holder.appendChild(clone) }
 			}
-
+			
+			let empty = false
 			function update_holder() {
 				// Check if there are no buttons in the holder
 				let ps = main_holder.querySelectorAll('p')
@@ -459,7 +460,6 @@
 			}
 			update_holder()
 			
-			var empty = false
 			// Object count Logic
 			const observer = new MutationObserver(update_holder)
 			observer.observe(main_holder, { childList: true })
