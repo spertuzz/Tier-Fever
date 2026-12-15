@@ -300,6 +300,43 @@
 			// Show new UI
 			const ui = document.getElementById('tier_list')
 			ui.style.display = 'block'
+
+			// Tiering stuff
+			const s_tier = document.getElementById('S_tier')
+			const a_tier = document.getElementById('A_tier')
+			const b_tier = document.getElementById('B_tier')
+			const c_tier = document.getElementById('C_tier')
+			const d_tier = document.getElementById('D_tier')
+			const f_tier = document.getElementById('F_tier')
+			
+			function get_picks() {
+				// Get tier containers
+				let tiers = [s_tier, a_tier, b_tier, c_tier, d_tier, f_tier]
+				let letters = ['S', 'A', 'B', 'C', 'D', 'F']
+				
+				// Loop through each tier and gather picks
+				let picks = {}
+				let total_picks = 0
+				for (let i = 0; i < tiers.length; i++) {
+					// Create dictionary elements
+					let letter = letters[i]
+					let tier_holder = tiers[i]
+					picks[letter] = []
+					
+					// Loop through all buttons in that tier and add picks
+					let buttons = tier_holder.querySelectorAll('p')
+					for (let j = 0; j < buttons.length; j++) {
+						let btn = buttons[j]
+						picks[letter].push(btn.textContent)
+						total_picks++
+					}
+				}
+
+				let packet = {}
+				packet['total_picks'] = total_picks
+				packet['picks'] = picks
+				return packet
+			}
 			
 			// Gather progress bar elements and relevant numbers
 			const progress_bar = document.getElementById('tier_timer')
@@ -307,6 +344,7 @@
 			const end_time = data['timer_end']
 			const diff = end_time - start_time
 			const offset = data['server_time'] - Date.now() / 1000
+			let last_frac = 0
 			
 			// Start timer loop (low wait time for smoothness)
 			timer = setInterval(function() {
@@ -338,6 +376,14 @@
 					progress_bar.style.backgroundColor = '#dc3545'
 					progress_bar.style.borderColor = '#dc3545'
 				}
+
+				// Periodically send picks (every tenth of the timer)
+				if (frac > Math.ceil(last_frac * 10) / 10 || done) {
+					// Send updated list
+					picks = get_picks()['picks']
+					socket.emit('save_picks', picks)
+				}
+				last_frac = frac
 				
 				// Stop animation if the timer ends
 				if (done) clearInterval(timer)
@@ -365,12 +411,6 @@
 			const empty_msg = document.getElementById('empty_msg')
 
 			// Tiers
-			const s_tier = document.getElementById('S_tier')
-			const a_tier = document.getElementById('A_tier')
-			const b_tier = document.getElementById('B_tier')
-			const c_tier = document.getElementById('C_tier')
-			const d_tier = document.getElementById('D_tier')
-			const f_tier = document.getElementById('F_tier')
 			let letters = ['S', 'A', 'B', 'C', 'D', 'F']
 			let correspondencies = {
 				'S': s_tier,
@@ -402,38 +442,8 @@
 				}
 				if (!placed) { main_holder.appendChild(clone) }
 			}
-
-			function get_picks() {
-				// Get tier containers
-				let tiers = [s_tier, a_tier, b_tier, c_tier, d_tier, f_tier]
-				let letters = ['S', 'A', 'B', 'C', 'D', 'F']
-				
-				// Loop through each tier and gather picks
-				let picks = {}
-				let total_picks = 0
-				for (let i = 0; i < tiers.length; i++) {
-					// Create dictionary elements
-					let letter = letters[i]
-					let tier_holder = tiers[i]
-					picks[letter] = []
-					
-					// Loop through all buttons in that tier and add picks
-					let buttons = tier_holder.querySelectorAll('p')
-					for (let j = 0; j < buttons.length; j++) {
-						let btn = buttons[j]
-						picks[letter].push(btn.textContent)
-						total_picks++
-					}
-				}
-
-				let packet = {}
-				packet['total_picks'] = total_picks
-				packet['picks'] = picks
-				return packet
-			}
 			
 			var empty = false
-			
 			// Object count Logic
 			const observer = new MutationObserver(function() {
 				// Check if there are no buttons in the holder
@@ -447,10 +457,6 @@
 				else {
 					empty_msg.classList.add('d-none')
 				}
-
-				// Send updated list
-				picks = get_picks()['picks']
-				socket.emit('save_picks', picks)
 			})
 			observer.observe(main_holder, { childList: true })
 			
