@@ -500,7 +500,8 @@ def tier_timer(code, wait_time):
                 if settings[code]['configs']['masters_enabled']:
                     if total >= settings[code]['configs']['max_elements'] and name == settings[code]['current_master']:
                         master_is_locked = True
-        if len(settings[code]['locked_players']) >= 2 or (players_with_something >= 2 and locked_players >= 1):
+        locked_amt = len(settings[code]['locked_players'])
+        if locked_amt >= 2 or (players_with_something >= 2 and locked_amt >= 1):
             # Set the new game state
             settings[code]['state'] = 'scoring'
             
