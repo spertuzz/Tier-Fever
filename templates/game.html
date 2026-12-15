@@ -397,45 +397,60 @@
 			const lock_button = document.getElementById('lock_button')
 			const error_msg = document.getElementById('error_msg')
 			error_msg.style.display = 'none'
+
+			function get_picks() {
+				// Get tier containers
+				const s_tier = document.getElementById('S_tier')
+				const a_tier = document.getElementById('A_tier')
+				const b_tier = document.getElementById('B_tier')
+				const c_tier = document.getElementById('C_tier')
+				const d_tier = document.getElementById('D_tier')
+				const f_tier = document.getElementById('F_tier')
+				let tiers = [s_tier, a_tier, b_tier, c_tier, d_tier, f_tier]
+				let letters = ['S', 'A', 'B', 'C', 'D', 'F']
+				
+				// Loop through each tier and gather picks
+				let picks = {}
+				let total_picks = 0
+				for (let i = 0; i < tiers.length; i++) {
+					// Create dictionary elements
+					let letter = letters[i]
+					let tier_holder = tiers[i]
+					picks[letter] = []
+					
+					// Loop through all buttons in that tier and add picks
+					let buttons = tier_holder.querySelectorAll('p')
+					for (let j = 0; j < buttons.length; j++) {
+						let btn = buttons[j]
+						picks[letter].push(btn.textContent)
+						total_picks++
+					}
+				}
+
+				let packet = {}
+				packet['total_picks'] = total_picks
+				packet['picks'] = picks
+				return packet
+			}
+			
 			lock_button.onclick = function() {
 				if (empty) {
-					// Get tier containers
-					const s_tier = document.getElementById('S_tier')
-					const a_tier = document.getElementById('A_tier')
-					const b_tier = document.getElementById('B_tier')
-					const c_tier = document.getElementById('C_tier')
-					const d_tier = document.getElementById('D_tier')
-					const f_tier = document.getElementById('F_tier')
-					let tiers = [s_tier, a_tier, b_tier, c_tier, d_tier, f_tier]
-					let letters = ['S', 'A', 'B', 'C', 'D', 'F']
-					
-					// Loop through each tier and gather picks
-					let picks = {}
-					let total_picks = 0
-					for (let i = 0; i < tiers.length; i++) {
-						// Create dictionary elements
-						let letter = letters[i]
-						let tier_holder = tiers[i]
-						picks[letter] = []
-						
-						// Loop through all buttons in that tier and add picks
-						let buttons = tier_holder.querySelectorAll('p')
-						for (let j = 0; j < buttons.length; j++) {
-							let btn = buttons[j]
-							picks[letter].push(btn.textContent)
-							total_picks++
-						}
-					}
-					
-					if (total_picks != data['category']['elements'].length) {
+					packet = get_picks()
+					if (packet['total_picks'] != data['category']['elements'].length) {
 						error_msg.textContent = 'There is an error in your list. Please refresh.'
 						error_msg.style.display = 'block'
 					}
 					else {
-						socket.emit('tier_complete', picks)
+						socket.emit('tier_complete', packet['picks'])
 					}
 				}
 			}
+
+			// Saving system
+			socketio.on('disconnect', function() {
+				picks = get_picks()['picks']
+				socket.emit('save_picks', picks)
+			})
 		})
 		
 		// Bad tier
