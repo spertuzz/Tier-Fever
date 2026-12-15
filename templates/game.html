@@ -363,49 +363,47 @@
 			const template = document.getElementById('tier_list_template')
 			const main_holder = document.getElementById('main_element_holder')
 			const empty_msg = document.getElementById('empty_msg')
+
+			// Tiers
+			const s_tier = document.getElementById('S_tier')
+			const a_tier = document.getElementById('A_tier')
+			const b_tier = document.getElementById('B_tier')
+			const c_tier = document.getElementById('C_tier')
+			const d_tier = document.getElementById('D_tier')
+			const f_tier = document.getElementById('F_tier')
+			let letters = ['S', 'A', 'B', 'C', 'D', 'F']
+			let correspondencies = {
+				'S': s_tier,
+				'A': a_tier,
+				'B': b_tier,
+				'C': c_tier,
+				'D': d_tier,
+				'F': f_tier
+			}
 			
 			// Loop through each element and add a button
 			for (let i = 0; i < data['category']['elements'].length; i++) {							
 				// Create clone
 				let clone = template.content.cloneNode(true)
 				let btn = clone.querySelector('p')
-				btn.textContent = data['category']['elements'][i]
+				let elem = data['category']['elements'][i]
+				btn.textContent = elem
 				
 				// Position clone
-				main_holder.appendChild(clone)
+				let placed = false
+				if (data['picks'] != null) {
+					for (let j = 0; j < letters.length; i++) {
+						if (data['picks'][j].includes(elem)) {
+							correspondencies[letters[j]].appendChild(clone)
+							placed = true
+						}
+					}
+				}
+				if (!placed) { main_holder.appendChild(clone) }
 			}
-			
-			var empty = false
-			
-			// Object count Logic
-			const observer = new MutationObserver(function() {
-				// Check if there are no buttons in the holder
-				let ps = main_holder.querySelectorAll('p')
-				empty = ps.length < 1
-				
-				// Update inner text accordingly
-				if (empty) {
-					empty_msg.classList.remove('d-none')
-				}
-				else {
-					empty_msg.classList.add('d-none')
-				}
-			})
-			observer.observe(main_holder, { childList: true })
-			
-			// Lock-in button
-			const lock_button = document.getElementById('lock_button')
-			const error_msg = document.getElementById('error_msg')
-			error_msg.style.display = 'none'
 
 			function get_picks() {
 				// Get tier containers
-				const s_tier = document.getElementById('S_tier')
-				const a_tier = document.getElementById('A_tier')
-				const b_tier = document.getElementById('B_tier')
-				const c_tier = document.getElementById('C_tier')
-				const d_tier = document.getElementById('D_tier')
-				const f_tier = document.getElementById('F_tier')
 				let tiers = [s_tier, a_tier, b_tier, c_tier, d_tier, f_tier]
 				let letters = ['S', 'A', 'B', 'C', 'D', 'F']
 				
@@ -433,6 +431,33 @@
 				return packet
 			}
 			
+			var empty = false
+			
+			// Object count Logic
+			const observer = new MutationObserver(function() {
+				// Check if there are no buttons in the holder
+				let ps = main_holder.querySelectorAll('p')
+				empty = ps.length < 1
+				
+				// Update inner text accordingly
+				if (empty) {
+					empty_msg.classList.remove('d-none')
+				}
+				else {
+					empty_msg.classList.add('d-none')
+				}
+
+				// Send updated list
+				picks = get_picks()['picks']
+				socket.emit('save_picks', picks)
+			})
+			observer.observe(main_holder, { childList: true })
+			
+			// Lock-in button
+			const lock_button = document.getElementById('lock_button')
+			const error_msg = document.getElementById('error_msg')
+			error_msg.style.display = 'none'
+			
 			lock_button.onclick = function() {
 				if (empty) {
 					packet = get_picks()
@@ -445,12 +470,6 @@
 					}
 				}
 			}
-
-			// Saving system
-			socket.on('disconnect', function() {
-				picks = get_picks()['picks']
-				socket.emit('save_picks', picks)
-			})
 		})
 		
 		// Bad tier
