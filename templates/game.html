@@ -447,7 +447,7 @@
 			}
 
 			// Saving system
-			socketio.on('disconnect', function() {
+			socket.on('disconnect', function() {
 				picks = get_picks()['picks']
 				socket.emit('save_picks', picks)
 			})
