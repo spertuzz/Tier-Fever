@@ -344,13 +344,14 @@
 			const end_time = data['timer_end']
 			const diff = end_time - start_time
 			const offset = data['server_time'] - Date.now() / 1000
-			let last_frac = 0
+			let last_abs = 0
 			
 			// Start timer loop (low wait time for smoothness)
 			timer = setInterval(function() {
 				// Calculate time difference and progress bar progress
 				let current_time = Date.now() / 1000 + offset + data['latency']
-				let frac = (current_time - start_time) / diff
+				let abs = current_time - start_time
+				let frac = abs / diff
 				if (frac < 0) frac = 0
 				let done = false
 				// Logic in case timer ends prematurely
@@ -377,13 +378,13 @@
 					progress_bar.style.borderColor = '#dc3545'
 				}
 
-				// Periodically send picks (every tenth of the timer)
-				if (frac > Math.ceil(last_frac * 10) / 10 || done) {
+				// Periodically send picks (every second)
+				if (abs > Math.ceil(last_abs) || done) {
 					// Send updated list
 					picks = get_picks()['picks']
 					socket.emit('save_picks', picks)
 				}
-				last_frac = frac
+				last_abs = abs
 				
 				// Stop animation if the timer ends
 				if (done) clearInterval(timer)
