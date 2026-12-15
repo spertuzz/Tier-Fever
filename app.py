@@ -975,7 +975,7 @@ def calculate_scores(code):
             if controversial:
                 score *= 2  # Controversy multiplier
                 this_master_score *= 2
-            hive_mind = stdevs[element] == 0
+            hive_mind = stdevs[element] == 0 and len(stdevs) > 1
             if hive_mind:
                 score *= 2
                 this_master_score *= 2
