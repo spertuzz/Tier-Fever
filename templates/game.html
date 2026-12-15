@@ -393,8 +393,9 @@
 				let placed = false
 				if (data['picks'] != null) {
 					for (let j = 0; j < letters.length; i++) {
-						if (data['picks'][j].includes(elem)) {
-							correspondencies[letters[j]].appendChild(clone)
+						let letter = letters[j]
+						if (data['picks'][letter].includes(elem)) {
+							correspondencies[letter].appendChild(clone)
 							placed = true
 						}
 					}
