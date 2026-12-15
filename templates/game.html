@@ -443,10 +443,8 @@
 				}
 				if (!placed) { main_holder.appendChild(clone) }
 			}
-			
-			var empty = false
-			// Object count Logic
-			const observer = new MutationObserver(function() {
+
+			function update_holder() {
 				// Check if there are no buttons in the holder
 				let ps = main_holder.querySelectorAll('p')
 				empty = ps.length < 1
@@ -458,7 +456,12 @@
 				else {
 					empty_msg.classList.add('d-none')
 				}
-			})
+			}
+			update_holder()
+			
+			var empty = false
+			// Object count Logic
+			const observer = new MutationObserver(update_holder)
 			observer.observe(main_holder, { childList: true })
 			
 			// Lock-in button
